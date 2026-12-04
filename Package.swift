@@ -13,9 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Error", targets: ["Error"]),
-
-        .library(name: "Error Foundation Integration", targets: ["Error Foundation Integration"]),
-        .library(name: "Error Test Support", targets: ["Error Test Support"]),
     ],
     dependencies: [],
     targets: [
@@ -25,25 +22,10 @@ let package = Package(
             path: "Sources/Error"
         ),
 
-        .target(
-            name: "Error Foundation Integration",
-            dependencies: [
-                .target(name: "Error")
-            ],
-            path: "Sources/Error Foundation Integration"
-        ),
-        .target(
-            name: "Error Test Support",
-            dependencies: [
-                .target(name: "Error")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Error Tests",
             dependencies: [
-                .target(name: "Error"),
-                .target(name: "Error Test Support"),
+                .target(name: "Error")
             ],
             path: "Tests/Error Tests"
         ),
