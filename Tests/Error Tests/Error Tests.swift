@@ -17,7 +17,7 @@ extension `Error Tests` {
             #expect(error.context?.line == line)
         }
 
-        static func capturedOneLevelDown() -> Error {
+        static func capturedOneLevelDown() -> Error::Error {
             Error.capturing(.posix(9), operation: "nested")
         }
 
