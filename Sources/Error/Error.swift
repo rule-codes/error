@@ -16,16 +16,16 @@ extension Error::Error {
     @inlinable
     public static func capturing(
         _ code: Code,
-        operation: StaticString,
-        function: StaticString = #function,
+        operation: Swift::String,
+        function: Swift::String = #function,
         file: File = #fileID,
         line: UInt32 = #line
     ) -> Self {
         Self(
             code: code,
             context: Context(
-                operation: Swift::String(describing: operation),
-                function: Swift::String(describing: function),
+                operation: operation,
+                function: function,
                 file: file,
                 line: line
             )
