@@ -1,8 +1,0 @@
-description: "A raw POSIX errno and Win32 GetLastError carrier with optional call-site diagnostic context for Swift."
-topics:
-  - primitives
-  - error
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
