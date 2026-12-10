@@ -4,7 +4,7 @@
     import Testing
 
     extension Allocations {
-        /// An operation and a function too long to be held inline in a String make no allocation.
+        // CEILING: An operation and a function too long to be held inline in a String make no allocation.
         @Test
         func `capturing with a long operation and function makes no allocation`() {
             Self.record("Error::Error.capturing(_:operation:function:file:line:)", expected: 0) {

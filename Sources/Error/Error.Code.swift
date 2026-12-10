@@ -1,6 +1,7 @@
 extension Error::Error {
 
-    public enum Code: Sendable, Equatable, Hashable {
+    @frozen
+    public enum Code: Equatable, Hashable {
 
         case posix(Int32)
 
@@ -18,16 +19,6 @@ extension Error.Code {
     @inlinable
     public var win32: UInt32? {
         if case .win32(let v) = self { v } else { nil }
-    }
-
-    @inlinable
-    public var isPosix: Bool {
-        if case .posix = self { true } else { false }
-    }
-
-    @inlinable
-    public var isWin32: Bool {
-        if case .win32 = self { true } else { false }
     }
 }
 

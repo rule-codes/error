@@ -1,4 +1,5 @@
-public struct Error: Swift::Error, Sendable, Equatable, Hashable {
+@frozen
+public struct Error: Swift::Error, Equatable, Hashable {
 
     public let code: Code
 

@@ -1,6 +1,7 @@
 extension Error::Error {
 
-    public struct File: Sendable, Equatable, Hashable {
+    @frozen
+    public struct File: Equatable, Hashable {
 
         public let id: Swift::String
 
@@ -8,14 +9,6 @@ extension Error::Error {
         public init(id: Swift::String) {
             self.id = id
         }
-    }
-}
-
-extension Error::Error.File {
-
-    @inlinable
-    public init(id: StaticString) {
-        self.init(id: Swift::String(describing: id))
     }
 }
 

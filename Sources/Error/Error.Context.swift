@@ -1,6 +1,7 @@
 extension Error::Error {
 
-    public struct Context: Sendable, Equatable, Hashable {
+    @frozen
+    public struct Context: Equatable, Hashable {
 
         public let operation: Swift::String
 
