@@ -25,3 +25,15 @@ Class: atom.
 - `Error.Code` (enum)
 - `Error.Context` (struct)
 - `Error.File` (struct)
+
+## Laws
+
+- `Error::Error.Code.Laws.distinction(posix:win32:)`
+- `Error::Error.Code.Laws.equality(_:_:)`
+- `Error::Error.Code.Laws.identity(posix:)`
+- `Error::Error.Code.Laws.identity(win32:)`
+- `Error::Error.Context.Laws.retention(operation:function:file:line:)`
+- `Error::Error.File.Laws.retention(id:)`
+- `Error::Error.Laws.capture(_:operation:function:file:line:)`
+- `Error::Error.Laws.description(_:)`
+- `Error::Error.Laws.equality(_:_:)`
