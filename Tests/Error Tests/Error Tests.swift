@@ -10,9 +10,10 @@ extension `Error Tests` {
 
         @Test
         func `capturing records the operation, calling function, file and line`() {
-            let held = Error.Laws.capture(Error.capturing(.posix(2), operation: "open"), operation: "open")
-            #expect(held)
+            let line: UInt32 = #line + 1
             let error = Error.capturing(.posix(2), operation: "open")
+            let held = Error.Laws.capture(error, code: .posix(2), operation: "open", line: line)
+            #expect(held)
             #expect(error.code == .posix(2))
             #expect(error.context?.file.id.hasSuffix("/Error Tests.swift") == true)
             #expect(error.context?.function == "capturing records the operation, calling function, file and line()")
@@ -28,6 +29,7 @@ extension `Error Tests` {
         func `a helper's call site is the helper, not the library`() {
             let held = Error.Laws.capture(
                 Self.capturedOneLevelDown(),
+                code: .posix(9),
                 operation: "nested",
                 function: "capturedOneLevelDown()",
                 line: Self.helperLine
@@ -39,8 +41,8 @@ extension `Error Tests` {
         func `an explicit file and line override the call site`() {
             let fromLiteral = Error.capturing(.posix(1), operation: "x", file: "Custom/Path.swift", line: 7)
             let fromValue = Error.capturing(.posix(1), operation: "x", file: Error.File(id: "Other/File.swift"), line: 8)
-            #expect(Error.Laws.capture(fromLiteral, operation: "x", file: "Custom/Path.swift", line: 7))
-            #expect(Error.Laws.capture(fromValue, operation: "x", file: "Other/File.swift", line: 8))
+            #expect(Error.Laws.capture(fromLiteral, code: .posix(1), operation: "x", file: "Custom/Path.swift", line: 7))
+            #expect(Error.Laws.capture(fromValue, code: .posix(1), operation: "x", file: "Other/File.swift", line: 8))
         }
 
         @Test

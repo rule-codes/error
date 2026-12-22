@@ -18,12 +18,14 @@ extension Error::Error.Laws {
     @inlinable
     public static func capture(
         _ error: Error::Error,
+        code: Error::Error.Code,
         operation: Swift::String,
         function: Swift::String = #function,
         file: Error::Error.File = #fileID,
         line: UInt32 = #line
     ) -> Bool {
-        error.context == Error::Error.Context(operation: operation, function: function, file: file, line: line)
+        error.code == code
+            && error.context == Error::Error.Context(operation: operation, function: function, file: file, line: line)
     }
 
     @inlinable

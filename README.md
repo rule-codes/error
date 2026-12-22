@@ -49,6 +49,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Error::Error.Code.Laws.identity(win32:)`
 - `Error::Error.Context.Laws.retention(operation:function:file:line:)`
 - `Error::Error.File.Laws.retention(id:)`
-- `Error::Error.Laws.capture(_:operation:function:file:line:)`
+- `Error::Error.Laws.capture(_:code:operation:function:file:line:)`
 - `Error::Error.Laws.description(_:)`
 - `Error::Error.Laws.equality(_:_:)`
