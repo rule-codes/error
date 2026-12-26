@@ -2,7 +2,6 @@ public import Error
 
 extension Error::Error {
 
-    @frozen
     public enum Laws {}
 }
 

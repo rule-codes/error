@@ -2,7 +2,6 @@ public import Error
 
 extension Error::Error.Context {
 
-    @frozen
     public enum Laws {}
 }
 
