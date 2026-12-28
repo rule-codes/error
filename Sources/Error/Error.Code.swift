@@ -9,7 +9,7 @@ extension Error::Error {
     }
 }
 
-extension Error.Code {
+extension Error::Error.Code {
 
     @inlinable
     public var posix: Int32? {
@@ -22,7 +22,7 @@ extension Error.Code {
     }
 }
 
-extension Error.Code: Swift::CustomStringConvertible {
+extension Error::Error.Code: Swift::CustomStringConvertible {
 
     public var description: Swift::String {
         switch self {
