@@ -1,5 +1,4 @@
 import Error
-import Error_Test_Support
 import Testing
 
 enum `Error.Context Tests` {}
@@ -21,17 +20,11 @@ extension `Error.Context Tests`.`Error contexts preserve operation and source lo
 extension `Error.Context Tests`.`Error contexts preserve operation and source location details`.`Error context storage and descriptions retain every supplied field` {
 
     @Test
-    func `Error contexts retain every field and describe them`() {
-        #expect(
-            Error.Context.Laws.retention(
-                operation: "open",
-                function: "readFile()",
-                file: .init(id: "MyModule/File.swift"),
-                line: 42
-            )
-        )
-        #expect(Error.File.Laws.retention(id: "MyModule/File.swift"))
-        #expect(Error.File.Laws.retention(id: ""))
+    func `Error files keep their id and equal the literal that spells it`() {
+        #expect(Error.File(id: "MyModule/File.swift").id == "MyModule/File.swift")
+        #expect(Error.File(id: "MyModule/File.swift") == "MyModule/File.swift")
+        #expect(Error.File(id: "").id.isEmpty)
+        #expect(Error.File(id: "") == Error.File(stringLiteral: ""))
     }
 
     @Test

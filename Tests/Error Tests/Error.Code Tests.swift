@@ -1,5 +1,4 @@
 import Error
-import Error_Test_Support
 import Testing
 
 enum `Error.Code Tests` {}
@@ -22,14 +21,12 @@ extension `Error.Code Tests`.`Error codes preserve platform identity value equal
 
     @Test
     func `POSIX error codes keep their number and platform`() {
-        #expect(Error.Code.Laws.identity(posix: 2))
         #expect(Error.Code.posix(2).posix == 2)
         #expect(Error.Code.posix(2).win32 == nil)
     }
 
     @Test
     func `Win32 error codes keep their number and platform`() {
-        #expect(Error.Code.Laws.identity(win32: 2))
         #expect(Error.Code.win32(2).win32 == 2)
         #expect(Error.Code.win32(2).posix == nil)
     }
@@ -41,11 +38,8 @@ extension `Error.Code Tests`.`Error codes preserve platform identity value equal
         let c = Error.Code.posix(2)
         let d = Error.Code.win32(1)
 
-        #expect(Error.Code.Laws.equality(a, b))
-        #expect(Error.Code.Laws.equality(a, c))
-        #expect(Error.Code.Laws.equality(a, d))
-        #expect(Error.Code.Laws.distinction(posix: 1, win32: 1))
         #expect(a == b)
+        #expect(a.hashValue == b.hashValue)
         #expect(a != c)
         #expect(a != d)
     }
@@ -61,10 +55,16 @@ extension `Error.Code Tests`.`Error codes preserve platform identity value equal
 
     @Test
     func `extreme code values keep their platform and value`() {
-        #expect(Error.Code.Laws.identity(posix: .min))
-        #expect(Error.Code.Laws.identity(posix: .max))
-        #expect(Error.Code.Laws.identity(win32: .max))
-        #expect(Error.Code.Laws.identity(win32: 0))
-        #expect(Error.Code.Laws.distinction(posix: 0, win32: 0))
+        #expect(Error.Code.posix(.min).posix == .min)
+        #expect(Error.Code.posix(.min).win32 == nil)
+        #expect(Error.Code.posix(.min).description == "posix(-2147483648)")
+        #expect(Error.Code.posix(.max).posix == .max)
+        #expect(Error.Code.posix(.max).description == "posix(2147483647)")
+        #expect(Error.Code.win32(.max).win32 == .max)
+        #expect(Error.Code.win32(.max).posix == nil)
+        #expect(Error.Code.win32(.max).description == "win32(4294967295)")
+        #expect(Error.Code.win32(0).win32 == 0)
+        #expect(Error.Code.win32(0).description == "win32(0)")
+        #expect(Error.Code.posix(0) != Error.Code.win32(0))
     }
 }

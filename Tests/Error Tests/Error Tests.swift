@@ -1,5 +1,4 @@
 import Error
-import Error_Test_Support
 import Testing
 
 enum `Error Tests` {}
@@ -12,10 +11,11 @@ extension `Error Tests` {
         func `capturing records the operation, calling function, file and line`() {
             let line: UInt32 = #line + 1
             let error = Error.capturing(.posix(2), operation: "open")
-            let held = Error.Laws.capture(error, code: .posix(2), operation: "open", line: line)
-            #expect(held)
+            let file: Error.File = #fileID
             #expect(error.code == .posix(2))
-            #expect(error.context?.file.id.hasSuffix("/Error Tests.swift") == true)
+            #expect(error.context?.operation == "open")
+            #expect(error.context?.file == file)
+            #expect(error.context?.line == line)
             #expect(error.context?.function == "capturing records the operation, calling function, file and line()")
         }
 
@@ -27,27 +27,29 @@ extension `Error Tests` {
 
         @Test
         func `a helper's call site is the helper, not the library`() {
-            let held = Error.Laws.capture(
-                Self.capturedOneLevelDown(),
-                code: .posix(9),
+            let error = Self.capturedOneLevelDown()
+            let context = Error.Context(
                 operation: "nested",
                 function: "capturedOneLevelDown()",
+                file: #fileID,
                 line: Self.helperLine
             )
-            #expect(held)
+            #expect(error.code == .posix(9))
+            #expect(error.context == context)
         }
 
         @Test
         func `an explicit file and line override the call site`() {
             let fromLiteral = Error.capturing(.posix(1), operation: "x", file: "Custom/Path.swift", line: 7)
             let fromValue = Error.capturing(.posix(1), operation: "x", file: Error.File(id: "Other/File.swift"), line: 8)
-            #expect(Error.Laws.capture(fromLiteral, code: .posix(1), operation: "x", file: "Custom/Path.swift", line: 7))
-            #expect(Error.Laws.capture(fromValue, code: .posix(1), operation: "x", file: "Other/File.swift", line: 8))
+            #expect(fromLiteral.context?.file == "Custom/Path.swift")
+            #expect(fromLiteral.context?.line == 7)
+            #expect(fromValue.context?.file == "Other/File.swift")
+            #expect(fromValue.context?.line == 8)
         }
 
         @Test
         func `an error without context describes only its code`() {
-            #expect(Error.Laws.description(Error(code: .win32(5))))
             #expect(Error(code: .win32(5)).description == "win32(5)")
         }
 
@@ -57,7 +59,6 @@ extension `Error Tests` {
                 code: .posix(13),
                 context: .init(operation: "read", function: "load()", file: .init(id: "Module/File.swift"), line: 42)
             )
-            #expect(Error.Laws.description(error))
             #expect(error.description == "read: posix(13) at load() (Module/File.swift:42)")
         }
 
@@ -65,11 +66,10 @@ extension `Error Tests` {
         func `errors with the same code but different context are distinct`() {
             let a = Error(code: .posix(1))
             let b = Error.capturing(.posix(1), operation: "close")
-            #expect(Error.Laws.equality(a, b))
-            #expect(Error.Laws.equality(a, Error(code: .posix(1))))
-            #expect(Error.Laws.equality(b, Error.capturing(.posix(1), operation: "close", line: 1)))
             #expect(a != b)
             #expect(a == Error(code: .posix(1)))
+            #expect(a.hashValue == Error(code: .posix(1)).hashValue)
+            #expect(b != Error.capturing(.posix(1), operation: "close", line: 1))
         }
     }
 }

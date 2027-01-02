@@ -12,8 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Error", targets: ["Error"]),
-        .library(name: "Error Test Support", targets: ["Error Test Support"]),
+        .library(name: "Error", targets: ["Error"])
     ],
     dependencies: [],
     targets: [
@@ -23,18 +22,10 @@ let package = Package(
             path: "Sources/Error"
         ),
 
-        .target(
-            name: "Error Test Support",
-            dependencies: [
-                .target(name: "Error")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Error Tests",
             dependencies: [
-                .target(name: "Error"),
-                .target(name: "Error Test Support"),
+                .target(name: "Error")
             ],
             path: "Tests/Error Tests"
         ),
